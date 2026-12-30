@@ -122,6 +122,11 @@ step_dev_tools_run() {
   info "Installing Go (compiler) and tooling: golangci-lint, delve, staticcheck, gopls..."
   brew install go golangci-lint delve staticcheck gopls
 
+  # rustup downloads the version each project's rust-toolchain.toml asks for; `brew install rust`
+  # installs a single one. It is keg-only: config/zsh/zshrc adds it to PATH.
+  info "Installing Rust via rustup..."
+  brew install rustup
+
   info "Installing Rust project tools: cargo-audit, cargo-nextest (tests), cargo-deny (dependencies)..."
   brew install cargo-audit cargo-nextest cargo-deny
 

@@ -63,6 +63,9 @@ export GEM_HOME="$HOME/.local/share/gem/ruby/3.3.0"
 export GEM_PATH="$GEM_HOME:$HOME/.local/share/mise/installs/ruby/3.3.5/lib/ruby/gems/3.3.0"
 export PATH="$GEM_HOME/bin:$PATH"
 
+# Rust: rustup is keg-only in Homebrew. Last on PATH, so a version pinned through mise wins
+export PATH="$PATH:$HOME/.cargo/bin:/opt/homebrew/opt/rustup/bin"
+
 # Docker: switch between Colima and Docker Desktop
 function use-colima() {
   echo "Stopping Docker Desktop..."
